@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minecraft AI agents</title>
+<meta name="claude:search" content="Website for a Minecraft mod that lets AI apps join a world as players. Home page with Codex, Claude, Gemini, Cursor and Replit downloads and the 26.4 Fabric and Paper downloads, a page per version, a thanks page with an install guide, and help.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<style>
+@font-face{font-family:"Minecraft Ten";src:url(fonts/MinecraftTen.otf);font-display:swap;ascent-override:92%;descent-override:12%;line-gap-override:0%}
+@font-face{font-family:Minecraftia;src:url(fonts/Minecraftia.ttf);font-display:swap;ascent-override:235%;descent-override:0%;line-gap-override:0%}
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#14171c);--ink:light-dark(#20242b,#f1efe6);--soft:light-dark(#565a61,#b4b6b8);--line:light-dark(#d9d0bb,#343a43);--panel:light-dark(#f1e9d6,#1f242c);--sky:light-dark(#8fd0f5,#12244a);--field:light-dark(#386f24,#2c5c1e);--red:#d8352b;--go:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.ten{font-family:"Minecraft Ten",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .5em;text-wrap:balance;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,68px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:66ch}a{color:inherit}[hidden]{display:none!important}
+.mc,.btn,nav a,legend,.lab,th{font-family:Minecraftia,ui-monospace,monospace;font-size:16px;font-weight:400}
+.wrap{max-width:1080px;margin:auto;padding:0 max(4vw,16px)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:6px 20px;text-align:center;text-decoration:none;color:#20242b;background:var(--go);border:0;box-shadow:inset 0 -5px 0 #0003,inset 0 5px 0 #fff6;cursor:pointer}
+.btn:hover{background:#ffe07a}.btn:active{box-shadow:inset 0 5px 0 #0003}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);padding:2px 5px;overflow-wrap:anywhere}
+pre{margin:0;overflow-x:auto;background:#181c22;color:#f1efe6;padding:16px}pre code{background:none;padding:0;white-space:pre;overflow-wrap:normal}
+.note{color:var(--soft);font-size:15px}
+svg{display:block}
+nav{background:#16202c;color:#fff}nav .wrap{display:flex;gap:24px;align-items:center;min-height:64px}
+nav a{padding:12px 0;text-decoration:none}nav a:first-child{margin-right:auto;font:24px "Minecraft Ten",sans-serif;text-transform:uppercase}nav a:hover{text-decoration:underline;text-underline-offset:-6px}
+
+/* the two game pictures: swap img/bg.jpg and img/bg2.jpg for your own */
+.hero,.thanks,.vhead,.new{position:relative;overflow:hidden;isolation:isolate}.hero::before,.thanks::before,.vhead::before,.new::before{content:"";position:absolute;inset:-7%;z-index:-1;background:linear-gradient(#10203a55,#10203a55),url(img/bg.jpg) center/cover}
+.hero,.thanks{background:#6f93b5;color:#fff;text-shadow:3px 3px 0 #0009}
+.hero p,.thanks p{text-shadow:0 1px 3px #000c,0 0 14px #0009}.hero .btn{text-shadow:none}
+.vhead::before,.new::before{background-image:linear-gradient(#0d1a0a8c,#0d1a0a8c),url(img/bg2.jpg)}.new .big,.vtop .ten{text-shadow:5px 5px 0 #0008}
+
+/* home */
+.hero .wrap{min-height:500px;display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:center;padding-top:32px;padding-bottom:64px}
+.hero p{font-size:19px;font-weight:600;max-width:32ch}.hero .btn{width:max-content;min-width:210px}
+.ground{height:36px;background:conic-gradient(from 90deg at 50% 50%,#0000 75%,#0002 0) 0 0/36px 36px,linear-gradient(#5ea33a 12px,#7b5233 12px)}
+.fan{position:relative;aspect-ratio:1.02;max-width:430px;width:100%;margin:auto}
+.tile{position:absolute;width:43%;aspect-ratio:1;padding:5%;box-shadow:0 0 0 6px #fffdf6,0 12px 0 6px #0003}
+.tile img{width:100%;height:100%;object-fit:contain}img{display:block}
+.tile.g{right:3%;top:5%;transform:rotate(43deg)}.tile.x{left:3%;bottom:5%;transform:rotate(25deg)}.tile.c{left:28.5%;top:28.5%;z-index:2}
+.ais{display:grid;grid-template-columns:repeat(3,1fr) 104px;gap:26px;padding-top:56px}
+.card{display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.pic{position:relative;flex:1;display:grid;place-items:center;padding:58px 16px 0;min-height:210px;overflow:hidden}
+.pic b{position:absolute;left:18px;top:15px;font:400 26px "Minecraft Ten",sans-serif;text-transform:uppercase}
+.pic img{width:78%;max-width:215px;align-self:end}
+.small{display:flex;flex-direction:column;gap:18px}
+.sq{display:flex;flex-direction:column;align-items:center;justify-content:end;aspect-ratio:1;padding:10px 6px 5px;text-decoration:none;font:16px Minecraftia,monospace}.sq img{width:50px;margin-bottom:auto}.sq:hover{text-decoration:underline;text-underline-offset:-6px}
+.more{display:block;margin:26px auto 0;padding:12px 20px;background:none;border:0;color:inherit;font:16px Minecraftia,monospace;text-decoration:underline;text-underline-offset:-6px;cursor:pointer}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.extra a{display:flex;align-items:center;gap:14px;padding:14px;background:var(--panel);text-decoration:none;font:16px Minecraftia,monospace}.extra a:hover{text-decoration:underline;text-underline-offset:-6px}.extra img{width:42px;flex:none}
+.new{position:relative;margin-top:48px;background:var(--field);color:#fff}
+.new .tag{position:absolute;left:22px;top:20px}.tag{background:var(--go);color:#20242b;font:22px/1 "Minecraft Ten",sans-serif;padding:8px 10px 6px;width:max-content}
+.new .big{text-align:center;font-size:clamp(76px,13vw,140px);margin:0;padding:52px 0 34px}
+.new .two{display:grid;grid-template-columns:3fr 4fr;gap:22px;background:#0003}
+.center{text-align:center}.center a{display:inline-block;padding:16px;font:16px Minecraftia,monospace;text-underline-offset:-6px}
+.legit{margin:52px 0 72px;display:grid;grid-template-columns:1fr auto;gap:12px 32px;align-items:center}.legit h2{grid-column:1/-1;margin:0}.legit p{margin:0}
+.git{min-height:54px;display:flex;align-items:center;padding:6px 20px;border:3px solid var(--ink);font:16px Minecraftia,monospace;text-decoration:none}.git.off{border-style:dashed;color:var(--soft);border-color:var(--soft)}
+
+/* version page */
+.vhead{background:var(--field);color:#fff}.vhead .wrap{padding-top:44px;padding-bottom:44px}
+.vtop{display:flex;justify-content:space-between;align-items:center;gap:20px}.vtop .ten{font-size:clamp(70px,14vw,150px);margin:0}.vtop .tag{font-size:clamp(28px,5vw,52px)}
+.for{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 26px}
+.for a{padding:10px 16px 6px;font:clamp(20px,3vw,30px)/1.1 "Minecraft Ten",sans-serif;text-transform:uppercase;text-decoration:none;background:#0004}.for a[aria-current]{background:#fffdf6;color:#20242b}
+.vhead .btn{max-width:430px}
+.strip{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}.strip a{padding:14px 18px 10px;font:22px/1 "Minecraft Ten",sans-serif;text-decoration:none;background:var(--panel)}.strip a[aria-current]{background:var(--ink);color:var(--bg)}
+.page{padding-top:48px;padding-bottom:72px}
+
+/* thanks page */
+.thanks{text-align:center;padding:52px 0 44px}.thanks h1{margin-bottom:.25em}.thanks p{margin:auto;font-size:20px;font-weight:600}
+.need{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:0 0 14px}.need.duo{grid-template-columns:repeat(2,1fr);max-width:720px}.need .pic{min-height:180px}
+.guide{display:grid;grid-template-columns:1.27fr 1fr;margin-top:6px;background:var(--panel)}
+.steps{padding:26px 28px}.steps ol{padding-left:1.35em;margin:0 0 1em}.steps li{margin:.55em 0}.steps code{background:var(--bg)}.steps pre code{background:none}
+.video{display:grid;place-content:center;justify-items:center;gap:16px;background:#181c22;color:#f1efe6;min-height:280px;padding:24px;text-align:center;font:16px Minecraftia,monospace}.video svg{width:72px}.video iframe,.video video{width:100%;aspect-ratio:16/9;border:0}
+.video.on{padding:0;place-content:start stretch;justify-items:stretch;min-height:0}.video.on video{aspect-ratio:1280/890;display:block}@media(min-width:861px){.video.on video{position:sticky;top:16px}}.guide.solo{grid-template-columns:1fr}
+.opts{display:flex;flex-wrap:wrap;gap:18px 26px;margin-bottom:20px}fieldset{border:0;padding:0;margin:0}legend,.lab{padding:0;margin:0 0 6px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{position:relative}.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.seg span{display:flex;align-items:center;min-height:44px;padding:4px 13px;background:var(--bg);font-weight:600}.seg input:checked+span{background:var(--ink);color:var(--bg)}.seg input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+input[type=text]{width:min(100%,340px);min-height:46px;padding:8px 12px;font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--soft)}
+.box{margin:12px 0 18px}.box header{display:flex;justify-content:space-between;align-items:center;background:#181c22;color:#f1efe6;padding:4px 4px 0 16px;font-size:14px}.box button{min-height:44px;padding:4px 14px;font:700 14px Figtree,system-ui,sans-serif;background:none;color:var(--go);border:0;cursor:pointer}
+.test{background:var(--go);color:#20242b;padding:12px 16px;margin:0 0 26px;max-width:none}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-bottom:44px}th,td{text-align:left;padding:11px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}thead th{border-bottom:3px solid var(--ink)}
+details{border-bottom:1px solid var(--line)}summary{padding:14px 0;font-weight:700;cursor:pointer}
+footer{background:var(--field);color:#fff;padding:26px 0}footer p{margin:0;font-size:14px;max-width:none}
+@media(max-width:860px){.ais{grid-template-columns:repeat(3,1fr);gap:16px}.small{grid-column:1/-1;flex-direction:row}.sq{width:104px}.guide{grid-template-columns:1fr}}
+@media(max-width:640px){.hero .wrap{grid-template-columns:1fr;padding-bottom:44px}.fan{max-width:290px}.ais,.need,.need.duo{grid-template-columns:1fr}.pic,.need .pic{min-height:150px}.pic img{width:150px;justify-self:end;margin-right:8px}.new .two{grid-template-columns:1fr;gap:4px}.legit{grid-template-columns:1fr}.git{width:max-content}.steps{padding:22px 16px}nav .wrap{gap:18px}table{font-size:14px}th{font-size:14px}}
+
+/* movement, off for people who asked their computer for less of it */
+.btn{transition:translate .28s cubic-bezier(.2,.8,.2,1),background .15s}
+.btn:hover{translate:0 -2px}.btn:active{translate:0 2px}
+nav{view-transition-name:bar}
+@media(prefers-reduced-motion:no-preference){
+/* only when the site opens, never again when somebody comes back to this page */
+.first .hero h1,.first .hero p,.first .hero .btn{animation:in .7s cubic-bezier(.2,.8,.2,1) backwards}
+.first .hero p{animation-delay:.08s}.first .hero .btn{animation-delay:.16s}
+@keyframes in{from{opacity:0;transform:translateY(22px)}}
+/* from page to page */
+::view-transition-old(root){animation:out .13s ease-in both}::view-transition-new(root){animation:come .26s .09s cubic-bezier(.2,.8,.2,1) both}::view-transition-group(bar){animation:none}
+@keyframes out{to{opacity:0}}@keyframes come{from{opacity:0;transform:translateY(10px)}}
+}
+</style></head><body>
+<nav><div class="wrap"><a href="#">AI agents</a><a href="#versions">Versions</a><a href="#help">Help</a></div></nav>
+<main id="app"></main>
+<footer><div class="wrap"><p>Made by Philipp. A fan project, not made or approved by Mojang, Microsoft, Anthropic, OpenAI, Google, Cursor or Replit. Minecraftia font by Andrew Tyler, CC BY-SA.</p></div></footer>
+<script>
+{
+// Fill these in when you have them
+// On a github.io address this finds your GitHub by itself. Anywhere else, write the whole address between the quotes
+const GITHUB=''||(/^([^.]+)\.github\.io$/.test(location.hostname)?`https://github.com/${location.hostname.split('.')[0]}/${location.pathname.split('/').filter(x=>x&&x!=='index.html')[0]||location.hostname}`:'');
+// the video of each AI: a file such as vid/claude.mp4, or an address such as https://www.youtube.com/embed/... Empty means coming soon
+const VIDEO={claude:'vid/claude.mp4',gemini:'',replit:''};
+const MOD='1.18.0',LATEST='26.4',VERS=['26.4','26.3','26.2','26.1','1.21.11'],FILM=['26.4','26.3','1.21.11'];
+const fabric=v=>`downloads/fabric/gemma-plays-small-${MOD}-mc${v}.jar`,film=v=>`downloads/fabric-recording/gemma-plays-${MOD}-mc${v}.jar`,paper=v=>`downloads/paper/ai-agents-${MOD}-paper-${v}.jar`;
+const AI={codex:['Codex','#8fdcae','','','#20242b','downloads/ai-connector.zip'],claude:['Claude','#e08a6c','#f3c1ab','#b4543a','#20242b','downloads/claude-plays.mcpb'],gemini:['Gemini','#8dbcff','','','#20242b','downloads/ai-connector.zip'],cursor:['Cursor','#c9ccd0','#3a3e45','#20242b','#20242b','downloads/ai-connector.zip'],replit:['Replit','#ffab70','#ffd2b0','#a83f00','#20242b','downloads/claude-replit.zip'],'claude-code':['Claude Code','#e08a6c','#f3c1ab','#b4543a','#20242b','downloads/ai-connector.zip'],'codex-cli':['Codex CLI','#8fdcae','','','#20242b','downloads/ai-connector.zip'],'gemini-app':['Gemini app','#8dbcff','','','#20242b','downloads/ai-connector.zip'],bedrock:['Bedrock add-on','#a8d98a','#d6f0c4','#2f6a1c','#20242b','downloads/claude-bedrock.zip']};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hosted=(!/claude/.test(location.hostname)||/\.(github\.io|onrender\.com)$/.test(location.hostname))&&location.protocol!=='about:';
+
+// the skins of the mod, drawn from their real files
+const bot=(k,body)=>`<img src="img/${k.replace(/-(code|cli|app)$/,'')}${body?'':'-head'}.png" alt="" loading="eager">`;
+const go=(href,to,label,cls='btn')=>`<a class="${cls}" href="${href}" download data-to="${to}">${label}</a>`;
+const card=k=>`<div class="card"><div class="pic" style="background:${AI[k][1]};color:${AI[k][4]}"><b>${AI[k][0]}</b>${bot(k,1)}</div>${go(AI[k][5],'#thanks/'+k,'Download')}</div>`;
+const li=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`,box=(t,c)=>`<div class="box"><header>${t}<button type="button" data-copy>Copy</button></header><pre><code>${esc(c)}</code></pre></div>`;
+const seg=(n,t,o,v)=>`<fieldset><legend>${t}</legend><div class="seg">${o.map(([k,l])=>`<label><input type="radio" name="${n}" value="${k}"${k===v?' checked':''}><span>${l}</span></label>`).join('')}</div></fieldset>`;
+let st={os:/Win/.test(navigator.platform)?'win':'mac',where:'own',path:'',addr:'play.example.com',who:'',skin:''},more=false;
+
+function home(){return `<section class="hero"><div class="wrap"><div><h1>Let your AI play Minecraft</h1><p>Your AI joins as its own player, or plays as you. It mines, builds, fights and talks.</p>${go(fabric(LATEST),'#thanks/fabric/'+LATEST,'Download')}</div>
+<div class="fan" role="img" aria-label="Three robots: Codex, Claude and Gemini">${[['g','gemini'],['x','codex'],['c','claude']].map(([c,k])=>`<div class="tile ${c}" style="background:${AI[k][1]}">${bot(k)}</div>`).join('')}</div></div></section>
+<div class="wrap"><section class="ais" aria-label="Pick your AI">${card('codex')}${card('claude')}${card('gemini')}<div class="small">${['cursor','replit'].map(k=>go(AI[k][5],'#thanks/'+k,bot(k)+AI[k][0],'sq').replace('class="sq"',`class="sq" style="background:${AI[k][1]};color:${AI[k][4]}"`)).join('')}</div></section>
+<button class="more" type="button" aria-expanded="${more}">${more?'Less':'More'}</button><div class="extra"${more?'':' hidden'}>${['claude-code','codex-cli','gemini-app','bedrock'].map(k=>go(AI[k][5],'#thanks/'+k,bot(k)+AI[k][0],'x')).join('')}</div>
+<section class="new"><div class="tag">NEW</div><p class="ten big">${LATEST}</p><div class="two">${go(paper(LATEST),'#thanks/paper/'+LATEST,'Download Paper')}${go(fabric(LATEST),'#thanks/fabric/'+LATEST,'Download Fabric')}</div></section>
+<p class="center" style="max-width:none"><a href="#versions">Other versions</a></p>
+<section class="legit"><h2>A warning popped up?</h2><p>We are new, and these files don't come from an app store, so your computer may warn you when you install them. Only use files from this site${GITHUB?', and read the code yourself on our GitHub':''}.</p>${GITHUB?`<a class="git" href="${esc(GITHUB)}">Our GitHub</a>`:'<span class="git off">GitHub coming soon</span>'}</section></div>`}
+
+function version(v,l){v=VERS.includes(v)?v:LATEST;l=l==='paper'?l:'fabric';const f=l==='paper'?paper:fabric;
+ return `<section class="vhead"><div class="wrap"><div class="vtop"><h1 class="ten">${v}</h1>${v===LATEST?'<div class="tag">NEW</div>':''}</div><div class="for">${['paper','fabric'].map(x=>`<a href="#v/${v}/${x}"${x===l?' aria-current="page"':''}>for ${x}</a>`).join('')}</div>${go(f(v),`#thanks/${l}/${v}`,'Download')}</div></section>
+<div class="wrap page"><h2>Other versions</h2><div class="strip">${VERS.map(x=>`<a href="#v/${x}/${l}"${x===v?' aria-current="page"':''}>${x}</a>`).join('')}</div>
+<p>${l==='paper'?'The plugin is for Paper servers. Players who join need nothing.':'The mod is for your own game and for Fabric servers. Fabric API is optional.'}${v==='26.3'&&l==='fabric'||v==='1.21.11'&&l==='fabric'?'':' This one has not been tested in a game yet, so make a backup of your world first.'}</p>
+${l==='fabric'?FILM.includes(v)?`<p>Want to record videos of your agents on a Mac with an Apple chip? ${go(film(v),`#thanks/fabric/${v}`,'Get the version with recording built in','x')} (22 MB).</p>`:'<p>Recording does not work on this version.</p>':''}
+<p>On Minecraft 1.21 to 1.21.10 you can join a server that has agents, if it also has ViaVersion and ViaBackwards.</p></div>`}
+
+const node='Install <a href="https://nodejs.org">Node.js</a> 18 or newer. The connector runs on it.';
+function aiSteps(k){
+ const win=st.os==='win',bed=k==='bedrock',srv=st.where==='server'||k==='replit',me=st.where==='me'&&!bed,app=k,sep=win?'\\':'/',home=win?'C:\\Users\\YOU':'/Users/YOU';
+ const def=home+sep+'Downloads'+sep+'ai-connector',file=(st.path||def).replace(/[\\/]+$/,'')+sep+'index.js',addr=st.addr.trim()||'play.example.com',env=srv?{CLAUDE_SERVER_ADDRESS:addr,CLAUDE_SERVER_KEY:'YOUR_KEY'}:{};
+ const key='Replace <code>YOUR_KEY</code> with the key from the server owner. For a public server, leave that part out. ',zip='Unzip <code>ai-connector.zip</code>.',term=win?'Open <b>Command Prompt</b> (not PowerShell) and paste this:':'Open <b>Terminal</b> and paste this:',flag=Object.entries(env).map(([a,b])=>` --env ${a}=${b}`).join('');
+ let h='';
+ if(!bed)h+=`<div class="opts">${k==='replit'?'':seg('where','Where it plays',[['own','My world'],['me','As me, any server'],['server','Own player on a server']],st.where)+(k==='claude'?'':seg('os','Computer',[['mac','Mac'],['win','Windows']],st.os))}${srv&&k!=='claude'?`<div><label class="lab" for="addr">Server address</label><input type="text" id="addr" value="${esc(st.addr)}" autocomplete="off" spellcheck="false"></div>`:''}${k==='claude'||k==='replit'?'':`<div><label class="lab" for="path">Folder you unzipped</label><input type="text" id="path" value="${esc(st.path)}" placeholder="${esc(def)}" autocomplete="off" spellcheck="false"></div>`}</div>`;
+ if(k==='claude')h+=li(['Install the Claude desktop app and sign in. The website and the phone app can\'t do this.','Double-click <code>claude-plays.mcpb</code> and click <b>Install</b>.','Nothing opens? Go to <b>Settings</b>, <b>Desktop app</b>, <b>Manage</b> next to Extensions, <b>Advanced settings</b>, <b>Install Extension</b>, and pick the file.',...(srv?['Open the settings of <b>Claude Plays Minecraft</b> and fill in the server address and the key. A public server needs no key.']:[]),'Restart the Claude app.']);
+ if(k==='claude-code')h+=li([node,zip,term])+box('Command',`claude mcp add --scope user${flag} --transport stdio minecraft -- node "${file}"`)+`<p>${srv?key:''}Then start <code>claude</code> and type <code>/mcp</code> to check it.</p>`;
+ if(k==='codex-cli')h+=li([node,zip,term])+box('Command',`codex mcp add minecraft --env MINECRAFT_PLAYER=Codex${flag} -- node "${file}"`)+`<p>${srv?key:''}Then restart Codex.</p>`;
+ if(k==='codex')h+=li([node,zip,'In the ChatGPT desktop app open <b>Settings</b>, <b>MCP servers</b>, <b>Add server</b>, and choose <b>STDIO</b>.','Name it <code>minecraft</code>. The command is <code>node</code>, and this is its argument:'])+box('Argument',file)+'<p>Add these environment variables:</p>'+box('Environment variables',Object.entries({MINECRAFT_PLAYER:'Codex',...env}).map(x=>x.join('=')).join('\n'))+`<p>${srv?key:''}Save it and click <b>Restart</b>. The website and the phone app can't do this.</p>`;
+ if(k==='gemini')h+=li([node,zip,'Install <a href="https://antigravity.google/download">Antigravity</a>, Google\'s app for Gemini, and sign in. It has a free plan.','Open <b>Plugins</b>, <b>Installed</b> and scroll down to <b>MCP Servers</b>. It isn\'t there? Go to <b>Settings</b>, <b>General</b>, <b>Interface Layout</b> and pick <b>Software Engineering</b>.',`Click <b>Copy Config File Path</b> and open that file. It is <code>${win?home+'\\.gemini\\config\\mcp_config.json':'~/.gemini/config/mcp_config.json'}</code>. Paste this in. If something is in there already, add only the part inside <code>mcpServers</code>.`])+box('mcp_config.json',JSON.stringify({mcpServers:{minecraft:{command:'node',args:[file],env:{MINECRAFT_PLAYER:'Gemini',...env}}}},null,2))+`<p>${srv?key:''}Save it and restart Antigravity. It asks before it uses the connector, so click allow.</p>`;
+ if(k==='gemini-app')h+='<p>This needs Google AI Pro or Ultra and a personal account. If you can\'t find these buttons, use <a href="#thanks/gemini">Antigravity</a>, which has a free plan.</p>'+li([node,'Unzip <code>ai-connector.zip</code> into a folder without spaces in its name.',...(srv?[`Make a text file called <code>servers.txt</code> in the folder <code>${win?home+'\\.gemmaplays':'~/.gemmaplays'}</code> with this line:`]:[])])+(srv?box('servers.txt',addr+' YOUR_KEY')+'<p>Put the key from the server owner there. For a public server, write only the address.</p>':'')+`<ol start="${srv?4:3}"><li>In the Gemini desktop app switch to <b>Task</b>, then open <b>Customize</b>, <b>Connectors</b>, <b>+ Custom</b>, <b>Local MCP</b>.</li><li>Name it <code>minecraft</code>. This is the command:</li></ol>`+box('Command','node '+(/\s/.test(file)?`"${file}"`:file))+'<p>Turn on <b>Allow full file access</b>, because the connector has to find your running Minecraft. In a chat, mention it with <code>@minecraft</code>. The website and the phone app can\'t do this.</p>';
+ if(k==='cursor')h+=li([node,zip,`Open <code>${win?home+'\\.cursor\\mcp.json':'~/.cursor/mcp.json'}</code>, or make it if it isn't there. Paste this in. If something is in there already, add only the part inside <code>mcpServers</code>.`])+box('mcp.json',JSON.stringify({mcpServers:{minecraft:{type:'stdio',command:'node',args:[file],...(srv?{env}:{})}}},null,2))+`<p>${srv?key:''}Then restart Cursor and check that minecraft is on under <b>Customize</b>, <b>MCPs</b>.</p>`;
+ if(k==='replit')h+=li(['Leave <code>claude-replit.zip</code> zipped.','Open <a href="https://replit.com/import">replit.com/import</a>, pick <b>ZIP</b> and upload it.','Add these under <b>Secrets</b>. You make up the password, with 12 letters or more.'])+box('Secrets',`CLAUDE_SERVER_ADDRESS=${addr}\nCLAUDE_SERVER_KEY=YOUR_KEY\nAGENT_PASSWORD=MAKE_UP_A_LONG_PASSWORD`)+`<ol start="4"><li>Click <b>Publish</b> and set access to <b>Public</b>. This can cost money, depending on your Replit plan.</li><li>Open the published address. It should say <b>Ready</b>.</li><li>In <b>Settings</b>, <b>Integrations</b>, <b>Add custom</b>, add that address with <code>/mcp</code> at the end, and a header <code>X-API-Key</code> with your password.</li></ol><p>Replit runs on the web, so it can join servers but not your own world.</p>`;
+ if(bed)h+=li(['Install the Claude desktop app, unzip the download and double-click <code>claude-plays-bedrock.mcpb</code>.','Double-click <code>AI-Agents.mcpack</code>. Minecraft imports it. You need Bedrock 26.70 or newer on Windows.','Use a new world or a copy. In its settings turn on <b>Cheats</b> and <b>Beta APIs</b>, and activate <b>AI Agents</b> under Behavior Packs.','In Minecraft\'s own settings turn off <b>Require Encrypted WebSockets</b>.','Open the world and type <code>/connect localhost:19131</code>. Do this every time.']);
+ const as=(st.who.trim()||'Nova')+(st.skin.trim()?' with the skin '+st.skin.trim():'');
+ return h+`${bed||me?'':`<div class="opts" style="margin-top:22px"><div><label class="lab" for="who">Its name</label><input type="text" id="who" maxlength="16" placeholder="Nova" value="${esc(st.who)}" autocomplete="off" spellcheck="false"></div><div><label class="lab" for="skin">Its skin</label><input type="text" id="skin" placeholder="Any Minecraft player" value="${esc(st.skin)}" autocomplete="off" spellcheck="false"></div></div><p class="note">A skin can be the name of any Minecraft player, or your own file such as <code>~/Downloads/skin.png</code>. Everybody sees a player's skin. A file is only seen by people who have the mod. Leave it empty and the agent wears the colors of its AI.</p>`}<p><b>Then say in a new chat:</b> <code>${bed?'join my Bedrock world as Nova, blue':me?'take over and join '+esc(addr):srv?'join the server as '+esc(as):'join my world as '+esc(as)}</code></p>${me?'<p>To stay where you are, say <code>take over and play for me</code>. Press W, A, S or D to get your controls back. Many public servers ban automated players, and it is your account that gets banned, so read their rules first.</p>':''}`}
+const modSteps=(l,v)=>l==='paper'?li(['Stop your Paper server.','Put the jar into the <code>plugins</code> folder. Remove any older ai-agents jar.','Start the server and type <code>op YOURNAME</code> in the console.','Open port 2053 (TCP) at your host.','Copy the key from <code>config/claude-key.txt</code>. Your AI app needs it. Never post it in public.'])+'<p>Now connect your AI: pick it above.</p>'
+ :li([`Make a profile with <b>Fabric</b> and Minecraft <b>${v}</b>, for example in the Modrinth app.`,'Put the jar into its <code>mods</code> folder. Remove any older gemma-plays jar.','Start the game and open a world.'])+'<p>Now connect your AI: pick it above. For a Fabric server, the same jar goes into the server\'s <code>mods</code> folder.</p>';
+const video=k=>!(k in VIDEO)?'':`<div class="video${VIDEO[k]?' on':''}">${/\.mp4$/.test(VIDEO[k])?`<video src="${esc(VIDEO[k])}" poster="${esc(VIDEO[k].replace(/mp4$/,'jpg'))}" controls playsinline preload="none" aria-label="Install video"></video>`:VIDEO[k]?`<iframe src="${esc(VIDEO[k])}" title="Install video" allowfullscreen></iframe>`:'<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffd23f" d="M2 0h2v1h2v1h2v2h2v4H8v2H6v1H4v1H2z"/></svg><span>Video coming soon</span>'}</div>`;
+
+function thanks(k,v){const mod=k==='fabric'||k==='paper';if(!mod&&!AI[k])return home();if(mod&&!VERS.includes(v))v=LATEST;
+ const what=mod?`${k==='paper'?'Paper':'Fabric'} ${v}`:k==='bedrock'?'the Bedrock add-on':`the connector for ${AI[k][0]}`;
+ return `<section class="thanks"><div class="wrap"><h1>Thanks!</h1><p>You downloaded ${what}.</p></div></section><div class="wrap page">${hosted?'':'<p class="test">This is the test page, so no file was saved. Downloads work when the site is hosted.</p>'}
+${k==='bedrock'?'':`<h2>You probably need this too</h2>${mod?`<div class="need">${['gemini','claude','codex'].map(card).join('')}</div><p class="note">Using another AI? <a href="#">See all of them</a>.</p>`:`<div class="need duo">${[['fabric','For your own world',fabric],['paper','For a Paper server',paper]].map(([l,t,f])=>`<div class="card"><div class="pic" style="background:var(--field);color:#fff"><b>${l} ${LATEST}</b><span class="mc">${t}</span></div>${go(f(LATEST),`#thanks/${l}/${LATEST}`,'Download')}</div>`).join('')}</div><p class="note">Playing another version? <a href="#versions">See all versions</a>. If a friend's server has the mod already, you don't need it.</p>`}`}
+<h2 style="margin-top:44px">Install guide</h2><div class="guide${k in VIDEO?'':' solo'}"><div class="steps" id="steps">${mod?modSteps(k,v):aiSteps(k)}</div>${video(k)}</div></div>`}
+
+const rows=r=>r.map(x=>`<tr>${x.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('');
+const help=()=>`<div class="wrap page"><h1>Help</h1>
+<h2>What each one can do</h2><table><thead><tr><th>Feature</th><th>Fabric</th><th>Paper</th><th>Bedrock</th></tr></thead><tbody>${rows([['Agents in your world','Yes','No','Yes'],['Agents on a server','Yes','Yes','No'],['Agents at once','No limit','No limit','Up to 8'],['AI plays as you','On any server','No','No'],['Record videos','1.21.11, 26.3, 26.4','With Fabric in your game','No']])}</tbody></table>
+<h2>Commands</h2><table><tbody>${rows([['/agents','Lists the agents'],['/agents tp','Brings them to you'],['/agents stop','Pauses them. /agents go lets them play on'],['/agents record','Starts recording what they see. Use it again to stop'],['/agents cam Nova','Watch through the eyes of Nova'],['/agents skin Nova Notch','Gives Nova the skin of the player Notch. Works with claude, codex, gemini, cursor and replit too'],['/agents pvp','Fighting real players on or off'],['/agents leave','Sends them away and keeps their things'],['/agents limit 10','The most agents at once. 0 means no limit'],['/agents open','Lets everybody send agents without a key, or closes the server again']])}</tbody></table>
+<h2>If it doesn't work</h2>${[['The AI says no Minecraft is running','Open your world first. Check that the jar is in the profile you started and matches your Minecraft version.'],['The server does not answer','Join it yourself to wake it up, wait a minute and try again. Port 2053 (TCP) has to be open.'],['The server key is wrong','Copy it again from config/claude-key.txt, without spaces.'],['The game won\'t start with the mod','You need the jar for exactly your version, for Fabric or Paper, and no second one next to it.'],['I want to use several servers','Add them under More servers in the Claude app, or in the file .gemmaplays/servers.txt in your home folder. One line each: name = address key.'],['A friend can\'t join my server','If their version is newer, add ViaFabric (on Paper: ViaVersion). If it is older, add ViaBackwards too. Bedrock friends need Geyser on the server.'],['Bedrock won\'t connect','Check that cheats, Beta APIs and the behavior pack are on, then open the world again and repeat /connect localhost:19131.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
+
+let at=null;
+function draw(){const p=location.hash.slice(1).split('/');at=p;$('#app').innerHTML=p[0]==='thanks'?thanks(p[1],p[2]):p[0]==='v'?version(p[1],p[2]):p[0]==='versions'?version(LATEST,'fabric'):p[0]==='help'?help():home()}
+// pages fade into each other, and pictures are loaded before they are needed
+const root=document.documentElement;root.classList.add('first');setTimeout(()=>root.classList.remove('first'),1200);
+for(const f of ['bg.jpg','bg2.jpg'])new Image().src='img/'+f;
+addEventListener('hashchange',()=>{const v=at&&at[0]==='v'&&location.hash.startsWith('#v/'),turn=()=>{root.classList.remove('first');draw();if(!v)scrollTo(0,0)};if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(turn);else turn()});
+const redo=e=>{const t=e.target;if(!t.closest('#steps'))return;if(t.type==='radio')st[t.name]=t.value;else st[t.id]=t.value;const pos=t.selectionStart;$('#steps').innerHTML=aiSteps(at[1]);const n=t.type==='radio'?$(`#steps input[name="${t.name}"][value="${t.value}"]`):$('#'+t.id);if(n){n.focus({preventScroll:true});if(t.type==='text')n.setSelectionRange(pos,pos)}};
+document.addEventListener('input',redo);
+document.addEventListener('click',async e=>{
+ const d=e.target.closest('a[data-to]');if(d){if(!hosted)e.preventDefault();setTimeout(()=>{location.hash=d.dataset.to},hosted?400:0);return}
+ const m=e.target.closest('.more');if(m){more=!more;m.textContent=more?'Less':'More';m.setAttribute('aria-expanded',more);$('.extra').hidden=!more;return}
+ const b=e.target.closest('[data-copy]');if(b){const c=b.closest('.box').querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(c);b.textContent='Selected, now copy it'}setTimeout(()=>b.textContent='Copy',1800)}});
+draw();
+}
+</script></body></html>
